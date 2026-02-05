@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Album Video</title>
+<style>
+  body { margin:0; font-family:Arial, sans-serif; background:#000; color:#fff; }
+  .wrap { max-width:720px; margin:auto; padding:10px; }
+  .item { border:1px solid #222; margin-bottom:10px; }
+  .btn {
+    padding:14px;
+    background:#111;
+    cursor:pointer;
+    font-weight:bold;
+  }
+  .btn:active { background:#222; }
+  .player { display:none; background:#000; }
+  video { width:100%; height:auto; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="item">
+    <div class="btn" onclick="openVid(0)">▶ Video 1</div>
+    <div class="player">
+      <video controls>
+        <source src="https://cdnvidey.co/N2PTgAwr1.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="btn" onclick="openVid(1)">▶ Video 2</div>
+    <div class="player">
+      <video controls>
+        <source src="https://cdn.videy.co/RbXokQnQ1.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="btn" onclick="openVid(2)">▶ Video 3</div>
+    <div class="player">
+      <video controls>
+        <source src="https://cdn.videy.co/xNy9Rvx51.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function openVid(i){
+  const players = document.querySelectorAll('.player');
+  const videos  = document.querySelectorAll('video');
+
+  players.forEach((p,idx)=>{
+    if(idx === i){
+      p.style.display = p.style.display === 'block' ? 'none' : 'block';
+    } else {
+      p.style.display = 'none';
+      videos[idx].pause();
+      videos[idx].currentTime = 0;
+    }
+  });
+
+  if(players[i].style.display === 'block'){
+    videos[i].play();
+  }
+}
+</script>
+
+</body>
+</html>
